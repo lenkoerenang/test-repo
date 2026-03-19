@@ -9,6 +9,7 @@
     "orderFulfillment.createdDateDesc": "Recently requested",
     "orderFulfillment.createdDateAsc": "Oldest requests",
     "orderFulfillment.orderNumber": "Request number",
+    "orderFulfillment.requestNumber": "Request number",
     "orderFulfillment.orderStatus": "Request status",
     "orderFulfillment.period": "Period",
     "orderFulfillment.program": "Program",

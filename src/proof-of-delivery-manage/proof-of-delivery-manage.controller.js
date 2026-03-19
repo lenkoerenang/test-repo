@@ -30,12 +30,12 @@
 
     controller.$inject = [
         'proofOfDeliveryManageService', '$state', 'loadingModalService', 'notificationService', 'pods',
-        '$stateParams', 'programs', 'requestingFacilities', 'supplyingFacilities', 'ProofOfDeliveryPrinter'
+        '$stateParams', 'programs', 'requestingFacilities', 'supplyingFacilities', 'ProofOfDeliveryPrinter', 'facility'
     ];
 
     function controller(proofOfDeliveryManageService, $state, loadingModalService, notificationService,
                         pods, $stateParams, programs, requestingFacilities, supplyingFacilities,
-                        ProofOfDeliveryPrinter) {
+                        ProofOfDeliveryPrinter, facility) {
         var vm = this;
 
         vm.$onInit = onInit;
@@ -46,11 +46,11 @@
         /**
          * @ngdoc property
          * @propertyOf proof-of-delivery-manage.controller:ProofOfDeliveryManageController
-         * @name pods
-         * @type {Array}
+         * @name facility
+         * @type {Object}
          *
          * @description
-         * Holds pods that will be displayed.
+         * Holds user's home facility.
          */
         vm.pods = undefined;
 
@@ -156,9 +156,19 @@
             vm.programs = programs;
             vm.requestingFacilities = requestingFacilities;
             vm.supplyingFacilities = supplyingFacilities;
+            vm.facility = facility;
             vm.program = getSelectedObjectById(programs, $stateParams.programId);
             vm.requestingFacility = getSelectedObjectById(requestingFacilities, $stateParams.requestingFacilityId);
             vm.supplyingFacility = getSelectedObjectById(supplyingFacilities, $stateParams.supplyingFacilityId);
+            // Auto-populate requesting facility with home facility if not already set
+            if (!vm.requestingFacility && vm.facility && vm.requestingFacilities) {
+                var homeFacility = vm.requestingFacilities.find(function(reqFacility) {
+                    return reqFacility.id === vm.facility.id;
+                });
+                if (homeFacility) {
+                    vm.requestingFacility = homeFacility;
+                }
+            }
             vm.facilityName = getName(vm.requestingFacility);
             vm.programName = getName(vm.program);
         }
@@ -179,7 +189,7 @@
             stateParams.programId = vm.program.id;
             stateParams.requestingFacilityId = vm.requestingFacility ? vm.requestingFacility.id : null;
             stateParams.supplyingFacilityId = vm.supplyingFacility ? vm.supplyingFacility.id : null;
-
+            
             $state.go('openlmis.orders.podManage', stateParams, {
                 reload: true
             });

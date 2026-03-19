@@ -101,13 +101,13 @@
 
         vm.getSelectedDraft = function () {
             if (!vm.program || !vm.facility) {
-                draft.isStarter = false;
+                return { isStarter: false };
             }
             // else if (!vm.facility) {
             //     alertService.error('stockPhysicalInventory.noFacilitySelected');
             // }
             var programId = vm.program.id;
-            return _.find(vm.drafts, function (programId) {
+            return _.find(vm.drafts, function (draft) {
                 // console.log("Program: ", vm.program);
                 // console.log("Draft: ", draft);
                 return draft.programId === programId;

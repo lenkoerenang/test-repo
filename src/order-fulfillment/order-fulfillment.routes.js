@@ -58,18 +58,31 @@
                 programs: function(programService) {
                     return programService.getAll();
                 },
-                orders: function(paginationService, orderRepository, $stateParams, ORDER_STATUS) {
+                orders: function(paginationService, orderRepository, $stateParams, ORDER_STATUS, facility) {
                     return paginationService.registerUrl($stateParams, function(stateParams) {
                         var availableStatuses = [ORDER_STATUS.FULFILLING, ORDER_STATUS.ORDERED],
                             copy = angular.copy(stateParams);
-                        if (stateParams.status instanceof Array) {
-                            stateParams.status = stateParams.status.filter(function(status) {
-                                return availableStatuses.indexOf(status) >= 0;
-                            });
+                        
+                        // Handle status filtering
+                        if (stateParams.status) {
+                            if (stateParams.status === 'REQUESTED') {
+                                stateParams.status = ORDER_STATUS.ORDERED;
+                            }
+
+                            if (stateParams.status instanceof Array) {
+                                stateParams.status = stateParams.status.map(function(status) {
+                                    return status === 'REQUESTED' ? ORDER_STATUS.ORDERED : status;
+                                });
+                            }
                             copy = angular.copy(stateParams);
                         } else if (!stateParams.status || availableStatuses.indexOf(stateParams.status) < 0) {
                             copy.status = availableStatuses;
                         }
+                        
+                        // Include supplying facility filter
+                        // This ensures we only get orders for the user's home facility
+                        copy.supplyingFacilityId = facility.id;
+                        
                         return orderRepository.search(copy);
                     });
                 }

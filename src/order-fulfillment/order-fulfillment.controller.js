@@ -109,36 +109,38 @@
          * setting data to be available on the view.
          */
         function onInit() {
-            $state.go('openlmis.orders.fulfillment', $stateParams, {
-                notify: false
-            });
+                $state.go('openlmis.orders.fulfillment', $stateParams, {
+                    notify: false
+                });
 
-            vm.orderingFacilities = orderingFacilities;
-            vm.orderStatuses = [ORDER_STATUS.FULFILLING, ORDER_STATUS.ORDERED];
-            vm.programs = programs;
+                vm.orderingFacilities = orderingFacilities;
+                vm.orderStatuses = [ORDER_STATUS.FULFILLING, ORDER_STATUS.ORDERED];
+                vm.programs = programs;
 
-            vm.orders = orders;
-            vm.supplyingFacilityId = facility.id;
-            vm.orders = vm.orders.filter(function(order){
-                return order.supplyingFacility.id === vm.supplyingFacilityId; 
-            });
-            
-            if ($stateParams.requestingFacilityId) {
-                vm.orderingFacility = vm.orderingFacilities.filter(function(facility) {
-                    return facility.id === $stateParams.requestingFacilityId;
-                })[0];
+                vm.orders = orders; 
+                vm.supplyingFacilityId = facility.id;
+                
+                // REMOVE THIS FILTER:
+                // vm.orders = vm.orders.filter(function(order){
+                //     return order.supplyingFacility.id === vm.supplyingFacilityId; 
+                // });
+                
+                if ($stateParams.requestingFacilityId) {
+                    vm.orderingFacility = vm.orderingFacilities.filter(function(facility) {
+                        return facility.id === $stateParams.requestingFacilityId;
+                    })[0];
+                }
+
+                if ($stateParams.status) {
+                    vm.orderStatus = $stateParams.status;
+                }
+
+                if ($stateParams.programId) {
+                    vm.program = vm.programs.filter(function(program) {
+                        return program.id === $stateParams.programId;
+                    })[0];
+                }
             }
-
-            if ($stateParams.status) {
-                vm.orderStatus = $stateParams.status;
-            }
-
-            if ($stateParams.programId) {
-                vm.program = vm.programs.filter(function(program) {
-                    return program.id === $stateParams.programId;
-                })[0];
-            }
-        }
 
         /**
          * @ngdoc method

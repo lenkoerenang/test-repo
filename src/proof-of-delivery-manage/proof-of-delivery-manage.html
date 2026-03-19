@@ -5,7 +5,7 @@
     <fieldset class="form-group" ng-if="vm.requestingFacilities.length > 0">
         <label for="requestingFacility">{{'proofOfDeliveryManage.requestingFacility' | message}}</label>
         <select id="requestingFacility"
-                ng-model="vm.requestingFacility"
+        ng-model="vm.requestingFacility"
                 ng-required="!vm.supplyingFacility"
                 ng-options="facility.name for facility in vm.requestingFacilities | orderBy:'name'"></select>
     </fieldset>
